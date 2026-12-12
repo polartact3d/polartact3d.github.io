@@ -5,7 +5,7 @@ This is the project website for our RSS 2025 paper:
 **PolarTact3D: Single-shot Tactile 3-D Shape and Color Sensing with Polarization Imaging**  
 Accepted at the RSS 2025 Workshop on Navigating Contact Dynamics in Robotics.
 
-📄 [Paper (PDF)](https://arxiv.org/abs/xxxxx)  
+📄 [Paper (PDF)](https://polartact3d.github.io/static/pdfs/PolarTact3D_RSSW2025.pdf)  
 🔬 [Project Page](https://polartact3d.github.io)  
 💾 [Code Repository](https://github.com/KaiGarcia/PolarTact3D)
 

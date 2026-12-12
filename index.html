@@ -1,28 +1,27 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <!-- Meta tags for social media banners, these should be filled in appropriatly as they are your "business card" -->
-<!-- SEO & Open Graph Meta Tags -->
-<meta name="description" content="PolarTact3D is a low-cost tactile sensor using polarization imaging to capture both 3D shape and color in a single shot." />
-<meta property="og:title" content="PolarTact3D: Tactile Sensing with Shape and Color" />
-<meta property="og:description" content="A single-shot tactile sensor that captures 3D shape and color using polarization imaging. Built with PE film and a polarization camera." />
-<meta property="og:url" content="https://polartact3d.github.io" />
-<meta property="og:image" content="static/images/system.png" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PolarTact3D is a low-cost tactile sensor that captures contact-surface shape and color in one shot using polarization imaging and polyethylene film.">
+  <link rel="canonical" href="https://polartact3d.github.io/">
+  <title>PolarTact3D: Tactile 3D Shape and Color from Polarization Imaging</title>
 
-<!-- Twitter Meta Tags -->
-<meta name="twitter:title" content="PolarTact3D: Shape and Color Tactile Sensor" />
-<meta name="twitter:description" content="Single-shot 3D tactile sensing using polarization imaging. Open-source, low-cost, and RGB-compatible." />
-<meta name="twitter:image" content="static/images/arch.png" />
-<meta name="twitter:card" content="summary_large_image" />
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PolarTact3D">
+  <meta property="og:title" content="PolarTact3D: Tactile 3D Shape and Color from Polarization Imaging">
+  <meta property="og:description" content="A low-cost tactile sensor that captures contact-surface shape and color in one polarization-camera shot.">
+  <meta property="og:url" content="https://polartact3d.github.io/">
+  <meta property="og:image" content="https://polartact3d.github.io/static/images/arch.png">
+  <meta property="og:image:alt" content="PolarTact3D sensor and polarization shape-reconstruction pipeline">
+  <meta property="og:image:width" content="3587">
+  <meta property="og:image:height" content="1933">
 
-<!-- Keywords -->
-<meta name="keywords" content="tactile sensor, polarization, 3D shape, color, robotics, perception, PolarTact3D, SfPUEL, optical sensor, robotic grasping" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-
-  <title>PolarTact3D: Single-shot Tactile 3D Shape and Color Sensing with Polarization Imaging</title>
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PolarTact3D: Tactile 3D Shape and Color from Polarization Imaging">
+  <meta name="twitter:description" content="A low-cost tactile sensor that captures contact-surface shape and color in one polarization-camera shot.">
+  <meta name="twitter:image" content="https://polartact3d.github.io/static/images/arch.png">
+  <meta name="twitter:image:alt" content="PolarTact3D sensor and polarization shape-reconstruction pipeline">
   <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
   <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
   rel="stylesheet">
@@ -131,7 +130,8 @@
 <section class="hero teaser">
   <div class="container is-max-desktop">
     <div class="hero-body">
-      <img src="static/images/arch.png" alt="System Pipeline Diagram" style="max-height: 500px; width: auto;">      <h2 class="subtitle has-text-centered">
+      <img src="static/images/arch.png" alt="PolarTact3D polarization camera, tactile sensor, and shape reconstruction pipeline" style="max-height: 500px; width: auto;">
+      <h2 class="subtitle has-text-centered">
         <strong>System Overview.</strong> Our setup uses a polarization camera mounted in an aluminum cage with side illumination. A glossy, transparent polyethylene (PE) film is stretched across the cage bottom. When pressed onto a surface, the film conforms to the object, acting as a dielectric layer that enables shape-from-polarization (SfP) reconstruction via either neural networks or physics-based methods.
       </h2>
     </div>
@@ -147,8 +147,8 @@
         <h2 class="title is-3">Abstract</h2>
         <div class="content has-text-justified">
         <p>
-          <strong>Vision-based tactile sensors</strong> are essential for robotic applications such as grasping and physical interaction.
-          We propose a <strong>low-cost, polarization-imaging-based tactile sensor</strong> that captures both shape and color information in a single shot.
+          <strong>Vision-based tactile sensors</strong> support robotic grasping and physical interaction by measuring the shape of objects at contact.
+          PolarTact3D is a <strong>low-cost tactile sensor</strong> that captures both contact-surface shape and color in a single polarization-camera shot.
         </p>
         <p>
           Unlike photometric-stereo-based solutions like 
@@ -157,11 +157,11 @@
           our method leverages the <strong>Angle of Linear Polarization (AoLP)</strong> and <strong>Degree of Linear Polarization (DoLP)</strong> to encode 3D geometry.
         </p>
         <p>
-          This approach enables robust shape reconstruction, even on transparent or specular targets. The sensor is constructed using commercial transparent 
+          The sensor uses commercial transparent
           <strong>polyethylene (PE) film</strong> and an off-the-shelf polarization camera, making it simple and inexpensive to build.
         </p>
         <p>
-          We demonstrate the effectiveness of our design through real-world experiments on various contact surface scenarios.
+          We demonstrate the design on real contact surfaces with varied materials and appearances. The paper reports qualitative results and identifies low-polarization regions and inter-reflections from transparent objects as challenges for reconstruction.
         </p>     
        </div>
       </div>
@@ -169,6 +169,22 @@
   </div>
 </section>
 <!-- End paper abstract -->
+
+<section class="section">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3">How PolarTact3D reconstructs tactile shape</h2>
+    <p>
+      A Lucid polarization camera records four polarization orientations in one exposure as the PE film conforms to a contacted object. From the polarization measurements, the pipeline computes the angle of linear polarization (AoLP) and degree of linear polarization (DoLP), then estimates surface normals with neural and physics-based shape-from-polarization methods.
+    </p>
+    <p>
+      The RSS 2025 workshop paper presents the sensor design and qualitative experiments. The linked code repository includes the SfPUEL learning pipeline, physics-based algorithms, and prototype CAD files.
+    </p>
+    <p>
+      <a href="static/pdfs/PolarTact3D_RSSW2025.pdf">Read the PolarTact3D paper (PDF)</a> ·
+      <a href="https://github.com/KaiGarcia/PolarTact3D">Explore the code and CAD files</a>
+    </p>
+  </div>
+</section>
 
 
 <!-- Image carousel -->
@@ -179,7 +195,7 @@
         
         <div class="item">
           <figure class="image is-flex is-justify-content-center">
-            <img src="static/images/results.png" alt="pipeline visual result images" style="max-width: 100%; height: auto;" />
+            <img src="static/images/results.png" alt="PolarTact3D results showing input color, polarization measurements, and reconstructed surface normals" style="max-width: 100%; height: auto;" />
           </figure>
           <h2 class="subtitle has-text-centered">
             Grid of result images from PolarTact NN and Physics pipelines.
@@ -188,7 +204,7 @@
 
         <div class="item">
           <figure class="image is-flex is-justify-content-center">
-            <img src="static/images/system.png" alt="diagrams of architecture" style="max-width: 100%; height: auto;" />
+            <img src="static/images/system.png" alt="Internal view of the PolarTact3D tactile sensor prototype" style="max-width: 100%; height: auto;" />
           </figure>
           <h2 class="subtitle has-text-centered">
             Inside the device prototype.
@@ -197,7 +213,7 @@
 
         <div class="item">
           <figure class="image is-flex is-justify-content-center">
-            <img src="static/images/dolpaolp_graphs.png" alt="dolp and aolp graphs" style="max-width: 100%; max-height: 700px; width: auto;" />
+            <img src="static/images/dolpaolp_graphs.png" alt="Degree and angle of linear polarization measurements used to infer surface normals" style="max-width: 100%; max-height: 700px; width: auto;" />
           </figure>
           <h2 class="subtitle has-text-centered">
             Surface Normal from Polarization.
